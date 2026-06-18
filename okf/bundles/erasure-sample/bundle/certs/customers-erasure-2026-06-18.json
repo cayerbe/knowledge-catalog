@@ -1,0 +1,12 @@
+{
+  "_note": "Illustrative only. OKF defines the POINTER + no-PII/commitment rules, NOT this format. The cert spec belongs in an open companion.",
+  "cert_id": "customers-erasure-2026-06-18",
+  "subject_concept_id": "tables/customers",
+  "erased": "2026-06-18T09:00:00Z",
+  "erasure_reason": "gdpr-art-17",
+  "commitment": "slkFsJBdJflYZnrJaVadj9tw0YFTmp/6sAwVGf5EAy4=",
+  "commitment_alg": "HMAC-SHA256",
+  "authorized_by": "data-protection@acme.example",
+  "issuer": "acme-retail-producer",
+  "signature": "<producer signature over the fields above — placeholder>"
+}
