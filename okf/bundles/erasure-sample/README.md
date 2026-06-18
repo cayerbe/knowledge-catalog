@@ -55,6 +55,30 @@ against the `commitment` in the Tombstone frontmatter. Same inputs → same
 commitment, byte for byte. A holder of the original can confirm the Tombstone
 corresponds to it; the Tombstone alone discloses nothing recoverable.
 
+## Validated against this repo's reference tooling
+
+This bundle was run through the repo's own `enrichment_agent` modules:
+
+- `OKFDocument.validate()` — passes on **every** doc, including the Tombstone.
+- `viewer.generate_visualization()` — renders **4 concepts / 4 edges**; the
+  Tombstone is a live node and its inbound links resolve.
+
+Two things the tooling forced, both worth knowing:
+
+1. **A Tombstone must still carry the base required fields**
+   (`type`, `title`, `description`, `timestamp`) — the reference parser rejects
+   any doc missing them, despite the spec text naming only `type`. The catch:
+   a real `title`/`description` would *re-disclose* the erased concept. So the
+   Tombstone uses deliberately non-disclosing values (`title: Erased concept`,
+   a generic `description`). This is a profile rule, not just a sample detail.
+2. **Cross-links are relative, not absolute.** Bundle-absolute (`/tables/…`)
+   links are spec-legal (§5.1) but the reference viewer renders **zero edges**
+   for them — a known bug, already reported as issue #48 (not this sample's
+   finding). An all-absolute bundle would make the "inbound links resolve to the
+   Tombstone" point invisible, so this sample uses relative links (as every
+   bundle in the repo does) to sidestep #48 and keep the Tombstone's inbound
+   edges rendering.
+
 ## Honest limits (the same three the proposal front-loads)
 
 - **OKF can't make git forget.** This governs the working tree and provides a
